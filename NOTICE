@@ -1,0 +1,11 @@
+vLLM Main2main Interface Analyzer
+Copyright 2026 contributors
+
+This product includes interface-contract analysis code extracted and adapted
+from the vllm-project/vllm-ascend project. Source files retain their original
+copyright and Apache License 2.0 notices, including:
+
+  Copyright (c) 2026 Huawei Technologies Co., Ltd. All Rights Reserved.
+
+The upstream vllm-ascend project is available at:
+https://github.com/vllm-project/vllm-ascend

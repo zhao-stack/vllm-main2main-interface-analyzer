@@ -1,0 +1,37 @@
+name: False positive or false negative
+description: Report an incorrect interface-break result with reproducible source evidence.
+title: "[analysis]: "
+labels: ["analysis"]
+body:
+  - type: textarea
+    id: revisions
+    attributes:
+      label: Exact revisions
+      description: Include vLLM old/new, vllm-ascend SHA, analyzer commit, scenario and profile.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Paste the command and the relevant JSON/CSV finding without credentials or private paths.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal source evidence
+      description: Show the upstream old/new definitions and downstream dependency/call site.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Result type
+      options:
+        - False negative
+        - False positive
+        - Incorrect priority/action
+        - Unresolved that can be proven
+    validations:
+      required: true

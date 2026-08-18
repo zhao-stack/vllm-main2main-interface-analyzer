@@ -1,0 +1,17 @@
+steps:
+  - label: ":mag: vLLM interface compatibility"
+    key: "vllm-interface-compatibility"
+    command: |
+      python -m pip install -e analyzer
+      git -C vllm checkout --detach "$BUILDKITE_COMMIT"
+      vllm-main2main analyze-range \
+        --vllm-root vllm \
+        --ascend-root vllm-ascend \
+        --old "$VLLM_PR_BASE_SHA" \
+        --new "$BUILDKITE_COMMIT" \
+        --expect-ascend-sha "$VLLM_ASCEND_SHA" \
+        --scenario vllm-interface \
+        --fail-on introduced \
+        --output-dir reports
+    artifact_paths:
+      - "reports/*"
