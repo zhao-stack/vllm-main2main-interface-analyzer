@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "bundle_date": "2026-08-19",
+  "repository": "vllm-project/vllm",
+  "scenario": "vllm-interface",
+  "classification_semantics": {
+    "actionable_break": "At least one introduced break passed the modification gates in this scenario.",
+    "no_actionable_break": "No introduced break or review finding was emitted inside this scenario's capability scope.",
+    "scope_limitation": "The narrow PR report passed, but a known issue depended on behavior intentionally outside this scenario."
+  },
+  "cases": [
+    {
+      "pr": 39568,
+      "url": "https://github.com/vllm-project/vllm/pull/39568",
+      "classification": "actionable_break",
+      "directory": "breaks/vllm-pr-39568",
+      "vllm_old_sha": "ce29c26b31d432b1b4bc028c46bb2c3b07a667d8",
+      "vllm_new_sha": "c7560af42487b1570c4e6f4cea5df1605a4d59fc",
+      "vllm_ascend_sha": "60f0238b0eec4c91fe466497ae8862daf521aecc",
+      "generator_version": "0.38.0",
+      "range_analyzer_version": "1.7.0",
+      "introduced_break_locations": 1,
+      "root_causes": 1,
+      "review_findings": 0,
+      "expected_ci_result": "BREAKS FOUND"
+    },
+    {
+      "pr": 47808,
+      "url": "https://github.com/vllm-project/vllm/pull/47808",
+      "classification": "actionable_break",
+      "directory": "breaks/vllm-pr-47808",
+      "vllm_old_sha": "0a94d85a66499cad8297ead86a470967de5c0212",
+      "vllm_new_sha": "e2e335334669d1c94c7351937474c0104dcbfdfb",
+      "vllm_ascend_sha": "f258cbbd898f2b05f38d96b20d1530d5e10f7923",
+      "generator_version": "0.38.0",
+      "range_analyzer_version": "1.7.0",
+      "introduced_break_locations": 1,
+      "root_causes": 1,
+      "review_findings": 5,
+      "expected_ci_result": "BREAKS FOUND"
+    },
+    {
+      "pr": 50685,
+      "url": "https://github.com/vllm-project/vllm/pull/50685",
+      "classification": "actionable_break",
+      "directory": "breaks/vllm-pr-50685",
+      "vllm_old_sha": "1be36283678a9a94fc8fdaad6c95c2896d6b4015",
+      "vllm_new_sha": "c05d75aaa95cf89f547503044c1921625905085d",
+      "vllm_ascend_sha": "f258cbbd898f2b05f38d96b20d1530d5e10f7923",
+      "generator_version": "0.38.0",
+      "range_analyzer_version": "1.7.0",
+      "introduced_break_locations": 3,
+      "root_causes": 1,
+      "review_findings": 0,
+      "expected_ci_result": "BREAKS FOUND"
+    },
+    {
+      "pr": 50620,
+      "url": "https://github.com/vllm-project/vllm/pull/50620",
+      "classification": "no_actionable_break",
+      "directory": "no-breaks/vllm-pr-50620",
+      "vllm_old_sha": "c05d75aaa95cf89f547503044c1921625905085d",
+      "vllm_new_sha": "653cc6faca6885e36760bf35a25bb63442519b14",
+      "vllm_ascend_sha": "f258cbbd898f2b05f38d96b20d1530d5e10f7923",
+      "generator_version": "0.38.0",
+      "range_analyzer_version": "1.7.0",
+      "introduced_break_locations": 0,
+      "root_causes": 0,
+      "review_findings": 0,
+      "expected_ci_result": "PASS"
+    },
+    {
+      "pr": 40172,
+      "url": "https://github.com/vllm-project/vllm/pull/40172",
+      "classification": "scope_limitation",
+      "directory": "scope-limitations/vllm-pr-40172",
+      "vllm_old_sha": "85959567c3e71a9965616ebebe1853ca48d8d20f",
+      "vllm_new_sha": "b730c4635288d75da4788bc28d8d26b5e5c3726c",
+      "vllm_ascend_sha": "5e3907448c53a8d48a89b06635427b83ccfc7756",
+      "generator_version": "0.37.0",
+      "range_analyzer_version": "1.6.0",
+      "introduced_break_locations": 0,
+      "root_causes": 0,
+      "review_findings": 0,
+      "expected_ci_result": "PASS_WITH_KNOWN_SCOPE_LIMITATION"
+    },
+    {
+      "pr": 44493,
+      "url": "https://github.com/vllm-project/vllm/pull/44493",
+      "classification": "scope_limitation",
+      "directory": "scope-limitations/vllm-pr-44493",
+      "vllm_old_sha": "b4b4aaa70ee992e96504c27fad4535d085a5448f",
+      "vllm_new_sha": "1bdc60ed53adcb2f13e09f6b6a13a9b93c68c5fc",
+      "vllm_ascend_sha": "1c57c6a0a95dd99b06d7d75d3dd014f50f6cdb63",
+      "generator_version": "0.37.0",
+      "range_analyzer_version": "1.6.0",
+      "introduced_break_locations": 0,
+      "root_causes": 0,
+      "review_findings": 0,
+      "expected_ci_result": "PASS_WITH_KNOWN_SCOPE_LIMITATION"
+    }
+  ]
+}

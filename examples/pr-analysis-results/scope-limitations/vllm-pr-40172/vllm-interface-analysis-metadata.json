@@ -1,0 +1,62 @@
+{
+  "schema_version": 6,
+  "metadata": {
+    "range_analyzer_version": "1.6.0",
+    "generator_version": "0.37.0",
+    "profile": "exact-contracts",
+    "scenario": "vllm-interface",
+    "analysis_plan": {
+      "scenario": "vllm-interface",
+      "plan_version": 2,
+      "report_style": "upstream-pr-introduced-only",
+      "capabilities": {
+        "inheritance_mro": {
+          "state": "prerequisite",
+          "produces_findings": false
+        },
+        "override": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "monkey_patch": {
+          "state": "skipped",
+          "produces_findings": false
+        },
+        "direct_import": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "direct_call": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "generator_findings": {
+          "state": "skipped",
+          "produces_findings": false
+        }
+      }
+    },
+    "vllm_old_sha": "85959567c3e71a9965616ebebe1853ca48d8d20f",
+    "vllm_new_sha": "b730c4635288d75da4788bc28d8d26b5e5c3726c",
+    "vllm_ascend_sha": "5e3907448c53a8d48a89b06635427b83ccfc7756",
+    "external_sources": {},
+    "timings_seconds": {
+      "input_verification": 0.596221,
+      "repository_indexing": 398.763391,
+      "relation_generation.inheritance_mro": 7.362464,
+      "relation_generation.override": 99.994823,
+      "relation_generation.monkey_patch": null,
+      "relation_generation.relation_finalization": 0.046665,
+      "relation_comparison": 52.738998,
+      "direct_import_analysis": 95.469904,
+      "direct_call_discovery": 46.190869,
+      "direct_call_comparison": 45.334089,
+      "generator_finding_conversion": null,
+      "total": 746.498546
+    }
+  },
+  "introduced_breaks": 0,
+  "root_causes": 0,
+  "review_findings": 0,
+  "review_root_causes": 0
+}
