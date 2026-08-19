@@ -112,6 +112,8 @@ vllm-main2main analyze-range \
 
 这个场景分析 override、direct import 和精确 direct call；继承/MRO 仅作为 override 解析前置条件，monkey patch 和 generator review 有意不进入 PR 门禁。输出文件适合直接用作 CI Annotation 和 Artifacts。完整示例见 [CI 集成](docs/CI_INTEGRATION.md)。
 
+近期真实 PR replay 已按“发现 break”“未发现 break”“已知范围限制”分类保存在 [PR analysis result bundle](examples/pr-analysis-results/README.md)。包内包含原始 JSON、CSV、Markdown、metadata、统一 manifest 和 SHA-256 校验和，可直接用于人工或 AI 阅读。
+
 ## 其他命令
 
 检查当前两个 HEAD 的实时契约：

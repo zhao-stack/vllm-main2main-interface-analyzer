@@ -1,0 +1,225 @@
+{
+  "schema_version": 7,
+  "metadata": {
+    "range_analyzer_version": "1.7.0",
+    "generator_version": "0.38.0",
+    "profile": "exact-contracts",
+    "scenario": "vllm-interface",
+    "analysis_plan": {
+      "scenario": "vllm-interface",
+      "plan_version": 2,
+      "report_style": "upstream-pr-introduced-only",
+      "capabilities": {
+        "inheritance_mro": {
+          "state": "prerequisite",
+          "produces_findings": false
+        },
+        "override": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "monkey_patch": {
+          "state": "skipped",
+          "produces_findings": false
+        },
+        "direct_import": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "direct_call": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "generator_findings": {
+          "state": "skipped",
+          "produces_findings": false
+        }
+      }
+    },
+    "vllm_old_sha": "ce29c26b31d432b1b4bc028c46bb2c3b07a667d8",
+    "vllm_new_sha": "c7560af42487b1570c4e6f4cea5df1605a4d59fc",
+    "vllm_ascend_sha": "60f0238b0eec4c91fe466497ae8862daf521aecc",
+    "external_sources": {},
+    "timings_seconds": {
+      "input_verification": 0.958117,
+      "repository_indexing": 417.840835,
+      "relation_generation.inheritance_mro": 6.635582,
+      "relation_generation.override": 89.066138,
+      "relation_generation.monkey_patch": null,
+      "relation_generation.relation_finalization": 0.042799,
+      "relation_comparison": 61.650618,
+      "direct_import_analysis": 77.465596,
+      "direct_call_discovery": 46.511085,
+      "direct_call_comparison": 44.696444,
+      "generator_finding_conversion": null,
+      "total": 744.868092
+    }
+  },
+  "summary": {
+    "introduced_breaks": 1,
+    "root_causes": 1,
+    "review_findings": 0,
+    "review_root_causes": 0,
+    "by_relation": {
+      "direct_call": 1
+    },
+    "by_contract": {
+      "call_target_presence": 1
+    },
+    "review_by_reason": {}
+  },
+  "findings": [
+    {
+      "id": "674aa1d6304cfecd",
+      "classification": "introduced_break",
+      "relation": "direct_call",
+      "priority": "P1",
+      "action": "modify",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/core/sched/scheduler.py",
+          "owner": "Scheduler",
+          "name": "_get_routed_experts",
+          "line": 1595,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "request",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "ae812315d2d979800220baa2cc035dcc162eb699402baf2860d22f879e5e6f82",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              },
+              {
+                "kind": "object",
+                "arity": null,
+                "keys": [],
+                "type_ref": "numpy.ndarray"
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation",
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/core/sched/interface.py",
+          "owner": "SchedulerInterface",
+          "name": "_get_routed_experts",
+          "line": null,
+          "signature": null,
+          "descriptor": null,
+          "symbol_kind": "missing",
+          "signature_status": null,
+          "analysis_fingerprint": null,
+          "return_contract": null
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/core/recompute_scheduler.py",
+        "owner": "RecomputeScheduler",
+        "name": "self._get_routed_experts",
+        "line": 907,
+        "signature": null,
+        "descriptor": null,
+        "symbol_kind": "callsite",
+        "signature_status": null,
+        "analysis_fingerprint": null,
+        "return_contract": null
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "call arguments bind to the callable contract"
+        },
+        "new": {
+          "exists": false,
+          "compatible": false,
+          "reason": "upstream call target does not exist"
+        }
+      },
+      "change": "upstream symbol was removed",
+      "evidence": [
+        {
+          "target": "vllm.v1.core.sched.scheduler.Scheduler._get_routed_experts",
+          "access_kind": "instance",
+          "file": "vllm_ascend/core/recompute_scheduler.py",
+          "line": 907,
+          "column": 33,
+          "owner": "RecomputeScheduler",
+          "scope": "update_from_output",
+          "callee": "self._get_routed_experts",
+          "call_shape": {
+            "positional_count": 1,
+            "keyword_names": [],
+            "dynamic_starargs": false,
+            "dynamic_kwargs": false
+          },
+          "return_use": {
+            "kind": "unknown",
+            "awaited": false,
+            "arity": null,
+            "minimum_arity": null,
+            "key": null,
+            "index": null,
+            "attribute": null,
+            "status": "unknown"
+          },
+          "receiver_type": "vllm_ascend.core.recompute_scheduler.RecomputeScheduler",
+          "member": "_get_routed_experts",
+          "invocation_kind": "python_call",
+          "lookup_root": "vllm.v1.core.sched.scheduler.Scheduler",
+          "resolution_basis": "old_fallback_self"
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "同步下游调用参数或返回值消费方式，并为该调用点补充接口级回归测试。",
+      "source": "direct_call_detector",
+      "contract_kind": "call_target_presence",
+      "direction": "downstream_call_to_upstream",
+      "details": {
+        "target": "vllm.v1.core.sched.scheduler.Scheduler._get_routed_experts",
+        "access_kind": "instance",
+        "receiver_type": "vllm_ascend.core.recompute_scheduler.RecomputeScheduler",
+        "member": "_get_routed_experts",
+        "invocation_kind": "python_call",
+        "lookup_root": "vllm.v1.core.sched.scheduler.Scheduler",
+        "resolution_basis": "old_fallback_self",
+        "call_shape": {
+          "positional_count": 1,
+          "keyword_names": [],
+          "dynamic_starargs": false,
+          "dynamic_kwargs": false
+        },
+        "scope": "update_from_output"
+      }
+    }
+  ],
+  "review_findings": []
+}

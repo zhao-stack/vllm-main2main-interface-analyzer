@@ -1,0 +1,1654 @@
+{
+  "schema_version": 7,
+  "metadata": {
+    "range_analyzer_version": "1.7.0",
+    "generator_version": "0.38.0",
+    "profile": "exact-contracts",
+    "scenario": "vllm-interface",
+    "analysis_plan": {
+      "scenario": "vllm-interface",
+      "plan_version": 2,
+      "report_style": "upstream-pr-introduced-only",
+      "capabilities": {
+        "inheritance_mro": {
+          "state": "prerequisite",
+          "produces_findings": false
+        },
+        "override": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "monkey_patch": {
+          "state": "skipped",
+          "produces_findings": false
+        },
+        "direct_import": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "direct_call": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "generator_findings": {
+          "state": "skipped",
+          "produces_findings": false
+        }
+      }
+    },
+    "vllm_old_sha": "0a94d85a66499cad8297ead86a470967de5c0212",
+    "vllm_new_sha": "e2e335334669d1c94c7351937474c0104dcbfdfb",
+    "vllm_ascend_sha": "f258cbbd898f2b05f38d96b20d1530d5e10f7923",
+    "external_sources": {},
+    "timings_seconds": {
+      "input_verification": 0.845527,
+      "repository_indexing": 455.501183,
+      "relation_generation.inheritance_mro": 12.601873,
+      "relation_generation.override": 161.210123,
+      "relation_generation.monkey_patch": null,
+      "relation_generation.relation_finalization": 0.056446,
+      "relation_comparison": 92.165152,
+      "direct_import_analysis": 88.946971,
+      "direct_call_discovery": 70.913545,
+      "direct_call_comparison": 56.676738,
+      "generator_finding_conversion": null,
+      "total": 938.918659
+    }
+  },
+  "summary": {
+    "introduced_breaks": 1,
+    "root_causes": 1,
+    "review_findings": 5,
+    "review_root_causes": 4,
+    "by_relation": {
+      "direct_call": 1
+    },
+    "by_contract": {
+      "call_arguments": 1
+    },
+    "review_by_reason": {
+      "new_delta_masked_by_preexisting_incompatibility": 2,
+      "strict_optional_contract_without_proven_downstream_dispatch": 3
+    }
+  },
+  "findings": [
+    {
+      "id": "ce187bf23832981c",
+      "classification": "introduced_break",
+      "relation": "direct_call",
+      "priority": "P1",
+      "action": "modify",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/worker/gpu/model_runner.py",
+          "owner": null,
+          "name": "sort_batch_req_ids",
+          "line": 1848,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "num_tokens_per_req",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "b8d0613dfbd73896a3a7284db3462732b0a0631d55eb4602234558bf97befab4",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "sequence",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/worker/gpu/model_runner.py",
+          "owner": null,
+          "name": "sort_batch_req_ids",
+          "line": 1960,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "num_tokens_per_req",
+                true
+              ],
+              [
+                "draft_tokens",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "d66a7875a6a8a9511aaebb47c3044051cee0526937438dd7f4188b573560906c",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "sequence",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/worker/v2/model_runner.py",
+        "owner": "NPUModelRunner",
+        "name": "sort_batch_req_ids",
+        "line": 299,
+        "signature": null,
+        "descriptor": null,
+        "symbol_kind": "callsite",
+        "signature_status": null,
+        "analysis_fingerprint": null,
+        "return_contract": null
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "call arguments bind to the callable contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "call arguments do not bind: missing a required argument: 'decode_query_len'"
+        }
+      },
+      "change": "callable parameter contract changed",
+      "evidence": [
+        {
+          "target": "vllm.v1.worker.gpu.model_runner.sort_batch_req_ids",
+          "access_kind": "direct",
+          "file": "vllm_ascend/worker/v2/model_runner.py",
+          "line": 299,
+          "column": 18,
+          "owner": "NPUModelRunner",
+          "scope": "prepare_inputs",
+          "callee": "sort_batch_req_ids",
+          "call_shape": {
+            "positional_count": 2,
+            "keyword_names": [],
+            "dynamic_starargs": false,
+            "dynamic_kwargs": false
+          },
+          "return_use": {
+            "kind": "unknown",
+            "awaited": false,
+            "arity": null,
+            "minimum_arity": null,
+            "key": null,
+            "index": null,
+            "attribute": null,
+            "status": "unknown"
+          },
+          "receiver_type": null,
+          "member": null,
+          "invocation_kind": "python_call",
+          "lookup_root": null,
+          "resolution_basis": "new_exact"
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "同步下游调用参数或返回值消费方式，并为该调用点补充接口级回归测试。",
+      "source": "direct_call_detector",
+      "contract_kind": "call_arguments",
+      "direction": "downstream_call_to_upstream",
+      "details": {
+        "target": "vllm.v1.worker.gpu.model_runner.sort_batch_req_ids",
+        "access_kind": "direct",
+        "receiver_type": null,
+        "member": null,
+        "invocation_kind": "python_call",
+        "lookup_root": null,
+        "resolution_basis": "new_exact",
+        "call_shape": {
+          "positional_count": 2,
+          "keyword_names": [],
+          "dynamic_starargs": false,
+          "dynamic_kwargs": false
+        },
+        "scope": "prepare_inputs"
+      }
+    }
+  ],
+  "review_findings": [
+    {
+      "id": "db37e6f578b62fa1",
+      "classification": "introduced_break",
+      "relation": "override",
+      "priority": "P2",
+      "action": "review",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/attention/backends/mla/sparse_swa.py",
+          "owner": "DeepseekV4SWACache",
+          "name": "__init__",
+          "line": 57,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "head_dim",
+                true
+              ],
+              [
+                "window_size",
+                true
+              ],
+              [
+                "dtype",
+                true
+              ],
+              [
+                "prefix",
+                true
+              ],
+              [
+                "cache_config",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "6b445a4654685c14874128419373b9556e936878e878b875853f44ec59df915b",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/attention/backends/mla/sparse_swa.py",
+          "owner": "DeepseekV4SWACache",
+          "name": "__init__",
+          "line": 57,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "head_dim",
+                true
+              ],
+              [
+                "window_size",
+                true
+              ],
+              [
+                "dtype",
+                true
+              ],
+              [
+                "prefix",
+                true
+              ],
+              [
+                "cache_config",
+                true
+              ],
+              [
+                "backend_cls",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "9495af5b8d4cf47f55847c6f62d4fd561e7a47a955a76c12484e8370a1c6c213",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/models/deepseek_v4.py",
+        "owner": "AscendDeepseekV4SWACache",
+        "name": "__init__",
+        "line": 181,
+        "signature": [
+          "sync",
+          [],
+          [
+            [
+              "head_dim",
+              true
+            ],
+            [
+              "window_size",
+              true
+            ],
+            [
+              "dtype",
+              true
+            ],
+            [
+              "prefix",
+              true
+            ],
+            [
+              "cache_config",
+              true
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "descriptor": "ordinary",
+        "symbol_kind": "callable",
+        "signature_status": "exact",
+        "analysis_fingerprint": null,
+        "return_contract": {
+          "protocol": "value",
+          "variants": [
+            {
+              "kind": "none",
+              "arity": null,
+              "keys": [],
+              "type_ref": null
+            }
+          ],
+          "status": "exact",
+          "provenance": [
+            "return_statements"
+          ]
+        }
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "downstream accepts the upstream call contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        }
+      },
+      "change": "callable runtime signature contract changed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/models/deepseek_v4.py",
+          "line": 181
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "保留接口同步审视；当前只证明下游严格替换契约未承接新增可选参数，尚未同时证明本区间上游传参和调用分派会到达该下游实现。",
+      "source": "dynamic_relation_graph",
+      "contract_kind": "call_arguments",
+      "direction": "upstream_contract_to_downstream_implementation",
+      "details": {
+        "installed_signature": [
+          "sync",
+          [],
+          [
+            [
+              "head_dim",
+              true
+            ],
+            [
+              "window_size",
+              true
+            ],
+            [
+              "dtype",
+              true
+            ],
+            [
+              "prefix",
+              true
+            ],
+            [
+              "cache_config",
+              true
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "installed_descriptor": "ordinary",
+        "optional_contract_only": true,
+        "new_optional_parameters": [
+          "backend_cls"
+        ],
+        "upstream_call_evidence": [],
+        "candidate_upstream_call_evidence": [
+          {
+            "file": "vllm/models/deepseek_v4/attention.py",
+            "line": 321,
+            "column": 31,
+            "scope": "vllm.models.deepseek_v4.attention.DeepseekV4Attention.__init__",
+            "target": "DeepseekV4SWACache.__init__",
+            "keywords": [
+              "backend_cls",
+              "cache_config",
+              "dtype",
+              "head_dim",
+              "prefix",
+              "window_size"
+            ],
+            "matched_parameters": [
+              "backend_cls"
+            ],
+            "dispatch_kind": "direct_constructor",
+            "receiver_class": null
+          }
+        ],
+        "actionability_reason": "strict_optional_contract_without_proven_downstream_dispatch",
+        "parameter_delta": {
+          "added": [
+            {
+              "name": "backend_cls",
+              "kind": "positional_or_keyword",
+              "required": false,
+              "position": 6
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "shared_order_changed": false,
+          "async_changed": false,
+          "vararg_changed": false,
+          "kwarg_changed": false
+        },
+        "override_paths": [
+          [
+            "vllm_ascend.models.deepseek_v4.AscendDeepseekV4SWACache.__init__",
+            "vllm.v1.attention.backends.mla.sparse_swa.DeepseekV4SWACache.__init__"
+          ]
+        ],
+        "override_depth": 1,
+        "impact_kind": "direct_override"
+      }
+    },
+    {
+      "id": "68659d7cbe1086c4",
+      "classification": "introduced_break",
+      "relation": "override",
+      "priority": "P2",
+      "action": "review",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/worker/gpu/input_batch.py",
+          "owner": "InputBatch",
+          "name": "make_dummy",
+          "line": 105,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "cls",
+                true
+              ],
+              [
+                "num_reqs",
+                true
+              ],
+              [
+                "num_tokens",
+                true
+              ],
+              [
+                "input_buffers",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "classmethod",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "598b92a1d0efb006f7db41620ab04496cfa5ef60280788a01a436d87e1775da5",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [],
+            "status": "unknown",
+            "provenance": [
+              "dynamic_return"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/worker/gpu/input_batch.py",
+          "owner": "InputBatch",
+          "name": "make_dummy",
+          "line": 116,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "cls",
+                true
+              ],
+              [
+                "num_reqs",
+                true
+              ],
+              [
+                "num_tokens",
+                true
+              ],
+              [
+                "input_buffers",
+                true
+              ],
+              [
+                "max_query_len",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "classmethod",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "44d29cbd22ff00956d2dac442e08fced9d99896692e720f886d787dcb9f74eb2",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [],
+            "status": "unknown",
+            "provenance": [
+              "dynamic_return"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/worker/v2/input_batch.py",
+        "owner": "AscendInputBatch",
+        "name": "make_dummy",
+        "line": 76,
+        "signature": [
+          "sync",
+          [],
+          [
+            [
+              "num_reqs",
+              true
+            ],
+            [
+              "num_tokens",
+              true
+            ],
+            [
+              "input_buffers",
+              true
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "descriptor": "classmethod",
+        "symbol_kind": "callable",
+        "signature_status": "exact",
+        "analysis_fingerprint": null,
+        "return_contract": {
+          "protocol": "value",
+          "variants": [],
+          "status": "unknown",
+          "provenance": [
+            "dynamic_return"
+          ]
+        }
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "downstream accepts the upstream call contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        }
+      },
+      "change": "callable runtime signature contract changed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/worker/v2/input_batch.py",
+          "line": 76
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "保留接口同步审视；当前只证明下游严格替换契约未承接新增可选参数，尚未同时证明本区间上游传参和调用分派会到达该下游实现。",
+      "source": "dynamic_relation_graph",
+      "contract_kind": "call_arguments",
+      "direction": "upstream_contract_to_downstream_implementation",
+      "details": {
+        "installed_signature": [
+          "sync",
+          [],
+          [
+            [
+              "num_reqs",
+              true
+            ],
+            [
+              "num_tokens",
+              true
+            ],
+            [
+              "input_buffers",
+              true
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "installed_descriptor": "classmethod",
+        "optional_contract_only": true,
+        "new_optional_parameters": [
+          "max_query_len"
+        ],
+        "upstream_call_evidence": [],
+        "candidate_upstream_call_evidence": [
+          {
+            "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+            "line": 633,
+            "column": 18,
+            "scope": "vllm.v1.worker.gpu.cudagraph_utils.prepare_inputs_to_capture",
+            "target": "InputBatch.make_dummy",
+            "keywords": [
+              "max_query_len"
+            ],
+            "matched_parameters": [
+              "max_query_len"
+            ],
+            "dispatch_kind": "direct_callable",
+            "receiver_class": null
+          },
+          {
+            "file": "vllm/v1/worker/gpu/model_runner.py",
+            "line": 1471,
+            "column": 26,
+            "scope": "vllm.v1.worker.gpu.model_runner.GPUModelRunner.execute_model",
+            "target": "InputBatch.make_dummy",
+            "keywords": [
+              "max_query_len"
+            ],
+            "matched_parameters": [
+              "max_query_len"
+            ],
+            "dispatch_kind": "direct_callable",
+            "receiver_class": null
+          }
+        ],
+        "actionability_reason": "strict_optional_contract_without_proven_downstream_dispatch",
+        "parameter_delta": {
+          "added": [
+            {
+              "name": "max_query_len",
+              "kind": "positional_or_keyword",
+              "required": false,
+              "position": 4
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "shared_order_changed": false,
+          "async_changed": false,
+          "vararg_changed": false,
+          "kwarg_changed": false
+        },
+        "override_paths": [
+          [
+            "vllm_ascend.worker.v2.input_batch.AscendInputBatch.make_dummy",
+            "vllm.v1.worker.gpu.input_batch.InputBatch.make_dummy"
+          ]
+        ],
+        "override_depth": 1,
+        "impact_kind": "direct_override"
+      }
+    },
+    {
+      "id": "47dca6799bd4c4e4",
+      "classification": "introduced_break",
+      "relation": "override",
+      "priority": "P2",
+      "action": "review",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "CudaGraphManager",
+          "name": "__init__",
+          "line": 109,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "6f3d07b1956fe0b75cc74ceacefdf9ca777af245413d8f0a4d37d6deda4d5dac",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "CudaGraphManager",
+          "name": "__init__",
+          "line": 119,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ],
+              [
+                "varlen_decode",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "e745c8f20a44f3df57d35b03d54434c421f3227d3d53fb619a290e0b0345717c",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/worker/v2/spec_decode/eagle/aclgraph.py",
+        "owner": "EagleAclGraphManager",
+        "name": "__init__",
+        "line": 36,
+        "signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "lora_capture_cases",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "descriptor": "ordinary",
+        "symbol_kind": "callable",
+        "signature_status": "exact",
+        "analysis_fingerprint": null,
+        "return_contract": {
+          "protocol": "value",
+          "variants": [
+            {
+              "kind": "none",
+              "arity": null,
+              "keys": [],
+              "type_ref": null
+            }
+          ],
+          "status": "exact",
+          "provenance": [
+            "return_statements"
+          ]
+        }
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "downstream accepts the upstream call contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        }
+      },
+      "change": "callable runtime signature contract changed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/worker/v2/spec_decode/eagle/aclgraph.py",
+          "line": 36
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "保留接口同步审视；当前只证明下游严格替换契约未承接新增可选参数，尚未同时证明本区间上游传参和调用分派会到达该下游实现。",
+      "source": "dynamic_relation_graph",
+      "contract_kind": "call_arguments",
+      "direction": "upstream_contract_to_downstream_implementation",
+      "details": {
+        "installed_signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "lora_capture_cases",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "installed_descriptor": "ordinary",
+        "optional_contract_only": true,
+        "new_optional_parameters": [
+          "varlen_decode"
+        ],
+        "upstream_call_evidence": [],
+        "candidate_upstream_call_evidence": [
+          {
+            "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+            "line": 469,
+            "column": 8,
+            "scope": "vllm.v1.worker.gpu.cudagraph_utils.ModelCudaGraphManager.__init__",
+            "target": "CudaGraphManager.__init__",
+            "keywords": [
+              "lora_capture_cases",
+              "varlen_decode"
+            ],
+            "matched_parameters": [
+              "varlen_decode"
+            ],
+            "dispatch_kind": "super_member",
+            "receiver_class": "vllm.v1.worker.gpu.cudagraph_utils.ModelCudaGraphManager"
+          }
+        ],
+        "actionability_reason": "strict_optional_contract_without_proven_downstream_dispatch",
+        "parameter_delta": {
+          "added": [
+            {
+              "name": "varlen_decode",
+              "kind": "positional_or_keyword",
+              "required": false,
+              "position": 6
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "shared_order_changed": false,
+          "async_changed": false,
+          "vararg_changed": false,
+          "kwarg_changed": false
+        },
+        "override_paths": [
+          [
+            "vllm_ascend.worker.v2.spec_decode.eagle.aclgraph.EagleAclGraphManager.__init__",
+            "vllm.v1.worker.gpu.cudagraph_utils.CudaGraphManager.__init__"
+          ]
+        ],
+        "override_depth": 1,
+        "impact_kind": "direct_override"
+      }
+    },
+    {
+      "id": "5e2639f2171764b0",
+      "classification": "preexisting",
+      "relation": "override",
+      "priority": "P2",
+      "action": "review",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "ModelCudaGraphManager",
+          "name": "__init__",
+          "line": 425,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "d410e8c1188b844950c1dda4b44a0bb66d4ba26d325f4e802d8a1483ad6672e8",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "ModelCudaGraphManager",
+          "name": "__init__",
+          "line": 460,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ],
+              [
+                "varlen_decode",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "53acb671b09eb7e6c16d6b983cea77860b31af0dba308fa8fd603a281951671b",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/worker/v2/aclgraph_utils.py",
+        "owner": "ModelAclGraphManager",
+        "name": "__init__",
+        "line": 71,
+        "signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "model_runner",
+              true
+            ],
+            [
+              "lora_capture_cases",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "descriptor": "ordinary",
+        "symbol_kind": "callable",
+        "signature_status": "exact",
+        "analysis_fingerprint": null,
+        "return_contract": {
+          "protocol": "value",
+          "variants": [
+            {
+              "kind": "none",
+              "arity": null,
+              "keys": [],
+              "type_ref": null
+            }
+          ],
+          "status": "exact",
+          "provenance": [
+            "return_statements"
+          ]
+        }
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        }
+      },
+      "change": "callable runtime signature contract changed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/worker/v2/aclgraph_utils.py",
+          "line": 71
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "本次上游又引入了新的精确参数差异，但下游在 old 已存在其他不兼容；作为独立 review 核对本次增量，不直接归入升级修复清单。",
+      "source": "dynamic_relation_graph",
+      "contract_kind": "call_arguments",
+      "direction": "upstream_contract_to_downstream_implementation",
+      "details": {
+        "installed_signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "model_runner",
+              true
+            ],
+            [
+              "lora_capture_cases",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "installed_descriptor": "ordinary",
+        "new_delta_on_preexisting_break": true,
+        "actionability_reason": "new_delta_masked_by_preexisting_incompatibility",
+        "parameter_delta": {
+          "added": [
+            {
+              "name": "varlen_decode",
+              "kind": "positional_or_keyword",
+              "required": false,
+              "position": 6
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "shared_order_changed": false,
+          "async_changed": false,
+          "vararg_changed": false,
+          "kwarg_changed": false
+        },
+        "override_paths": [
+          [
+            "vllm_ascend.worker.v2.aclgraph_utils.ModelAclGraphManager.__init__",
+            "vllm.v1.worker.gpu.cudagraph_utils.ModelCudaGraphManager.__init__"
+          ]
+        ],
+        "override_depth": 1,
+        "impact_kind": "direct_override"
+      }
+    },
+    {
+      "id": "27d8a5ace382eeee",
+      "classification": "preexisting",
+      "relation": "override",
+      "priority": "P2",
+      "action": "review",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "CudaGraphManager",
+          "name": "__init__",
+          "line": 109,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "6f3d07b1956fe0b75cc74ceacefdf9ca777af245413d8f0a4d37d6deda4d5dac",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/v1/worker/gpu/cudagraph_utils.py",
+          "owner": "CudaGraphManager",
+          "name": "__init__",
+          "line": 119,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "self",
+                true
+              ],
+              [
+                "vllm_config",
+                true
+              ],
+              [
+                "device",
+                true
+              ],
+              [
+                "cudagraph_mode",
+                true
+              ],
+              [
+                "decode_query_len",
+                true
+              ],
+              [
+                "lora_capture_cases",
+                false
+              ],
+              [
+                "varlen_decode",
+                false
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "e745c8f20a44f3df57d35b03d54434c421f3227d3d53fb619a290e0b0345717c",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "none",
+                "arity": null,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_statements"
+            ]
+          }
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/worker/v2/spec_decode/dflash/aclgraph.py",
+        "owner": "DFlashAclGraphManager",
+        "name": "__init__",
+        "line": 27,
+        "signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "speculator",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "descriptor": "ordinary",
+        "symbol_kind": "callable",
+        "signature_status": "exact",
+        "analysis_fingerprint": null,
+        "return_contract": {
+          "protocol": "value",
+          "variants": [
+            {
+              "kind": "none",
+              "arity": null,
+              "keys": [],
+              "type_ref": null
+            }
+          ],
+          "status": "exact",
+          "provenance": [
+            "return_statements"
+          ]
+        }
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        },
+        "new": {
+          "exists": true,
+          "compatible": false,
+          "reason": "downstream does not accept the upstream call contract"
+        }
+      },
+      "change": "callable runtime signature contract changed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/worker/v2/spec_decode/dflash/aclgraph.py",
+          "line": 27
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "本次上游又引入了新的精确参数差异，但下游在 old 已存在其他不兼容；作为独立 review 核对本次增量，不直接归入升级修复清单。",
+      "source": "dynamic_relation_graph",
+      "contract_kind": "call_arguments",
+      "direction": "upstream_contract_to_downstream_implementation",
+      "details": {
+        "installed_signature": [
+          "sync",
+          [],
+          [
+            [
+              "vllm_config",
+              true
+            ],
+            [
+              "device",
+              true
+            ],
+            [
+              "cudagraph_mode",
+              true
+            ],
+            [
+              "decode_query_len",
+              true
+            ],
+            [
+              "speculator",
+              false
+            ]
+          ],
+          null,
+          [],
+          null
+        ],
+        "installed_descriptor": "ordinary",
+        "new_delta_on_preexisting_break": true,
+        "actionability_reason": "new_delta_masked_by_preexisting_incompatibility",
+        "parameter_delta": {
+          "added": [
+            {
+              "name": "varlen_decode",
+              "kind": "positional_or_keyword",
+              "required": false,
+              "position": 6
+            }
+          ],
+          "removed": [],
+          "changed": [],
+          "shared_order_changed": false,
+          "async_changed": false,
+          "vararg_changed": false,
+          "kwarg_changed": false
+        },
+        "override_paths": [
+          [
+            "vllm_ascend.worker.v2.spec_decode.dflash.aclgraph.DFlashAclGraphManager.__init__",
+            "vllm.v1.worker.gpu.cudagraph_utils.CudaGraphManager.__init__"
+          ]
+        ],
+        "override_depth": 1,
+        "impact_kind": "direct_override"
+      }
+    }
+  ]
+}

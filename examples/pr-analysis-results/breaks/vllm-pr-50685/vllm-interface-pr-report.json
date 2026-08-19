@@ -1,0 +1,560 @@
+{
+  "schema_version": 7,
+  "metadata": {
+    "range_analyzer_version": "1.7.0",
+    "generator_version": "0.38.0",
+    "profile": "exact-contracts",
+    "scenario": "vllm-interface",
+    "analysis_plan": {
+      "scenario": "vllm-interface",
+      "plan_version": 2,
+      "report_style": "upstream-pr-introduced-only",
+      "capabilities": {
+        "inheritance_mro": {
+          "state": "prerequisite",
+          "produces_findings": false
+        },
+        "override": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "monkey_patch": {
+          "state": "skipped",
+          "produces_findings": false
+        },
+        "direct_import": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "direct_call": {
+          "state": "analyzed",
+          "produces_findings": true
+        },
+        "generator_findings": {
+          "state": "skipped",
+          "produces_findings": false
+        }
+      }
+    },
+    "vllm_old_sha": "1be36283678a9a94fc8fdaad6c95c2896d6b4015",
+    "vllm_new_sha": "c05d75aaa95cf89f547503044c1921625905085d",
+    "vllm_ascend_sha": "f258cbbd898f2b05f38d96b20d1530d5e10f7923",
+    "external_sources": {},
+    "timings_seconds": {
+      "input_verification": 0.734881,
+      "repository_indexing": 447.678363,
+      "relation_generation.inheritance_mro": 11.226829,
+      "relation_generation.override": 158.110062,
+      "relation_generation.monkey_patch": null,
+      "relation_generation.relation_finalization": 0.055062,
+      "relation_comparison": 80.502093,
+      "direct_import_analysis": 79.330481,
+      "direct_call_discovery": 68.928898,
+      "direct_call_comparison": 55.034391,
+      "generator_finding_conversion": null,
+      "total": 901.602179
+    }
+  },
+  "summary": {
+    "introduced_breaks": 3,
+    "root_causes": 1,
+    "review_findings": 0,
+    "review_root_causes": 0,
+    "by_relation": {
+      "direct_call": 2,
+      "direct_import": 1
+    },
+    "by_contract": {
+      "call_target_presence": 2,
+      "symbol_presence": 1
+    },
+    "review_by_reason": {}
+  },
+  "findings": [
+    {
+      "id": "ba75041f8074476b",
+      "classification": "introduced_break",
+      "relation": "direct_call",
+      "priority": "P1",
+      "action": "modify",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": 557,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "hidden_states",
+                true
+              ],
+              [
+                "residual",
+                true
+              ],
+              [
+                "full_num_tokens",
+                true
+              ],
+              [
+                "hidden_size",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "609f6ad906f07b39d6fd114883938f1f3b6d90d05ac010dfc93b4aff34382108",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "tuple",
+                "arity": 2,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation",
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": null,
+          "signature": null,
+          "descriptor": null,
+          "symbol_kind": "missing",
+          "signature_status": null,
+          "analysis_fingerprint": null,
+          "return_contract": null
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+        "owner": null,
+        "name": "_all_gather_hidden_and_residual",
+        "line": 52,
+        "signature": null,
+        "descriptor": null,
+        "symbol_kind": "callsite",
+        "signature_status": null,
+        "analysis_fingerprint": null,
+        "return_contract": null
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "call arguments bind to the callable contract"
+        },
+        "new": {
+          "exists": false,
+          "compatible": false,
+          "reason": "upstream call target does not exist"
+        }
+      },
+      "change": "upstream symbol was removed",
+      "evidence": [
+        {
+          "target": "vllm.model_executor.models.qwen3_next._all_gather_hidden_and_residual",
+          "access_kind": "direct",
+          "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+          "line": 52,
+          "column": 11,
+          "owner": null,
+          "scope": "_ascend_all_gather_hidden_and_residual",
+          "callee": "_all_gather_hidden_and_residual",
+          "call_shape": {
+            "positional_count": 4,
+            "keyword_names": [],
+            "dynamic_starargs": false,
+            "dynamic_kwargs": false
+          },
+          "return_use": {
+            "kind": "passthrough",
+            "awaited": false,
+            "arity": null,
+            "minimum_arity": null,
+            "key": null,
+            "index": null,
+            "attribute": null,
+            "status": "exact"
+          },
+          "receiver_type": null,
+          "member": null,
+          "invocation_kind": "python_call",
+          "lookup_root": null,
+          "resolution_basis": "new_exact"
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "同步下游调用参数或返回值消费方式，并为该调用点补充接口级回归测试。",
+      "source": "direct_call_detector",
+      "contract_kind": "call_target_presence",
+      "direction": "downstream_call_to_upstream",
+      "details": {
+        "target": "vllm.model_executor.models.qwen3_next._all_gather_hidden_and_residual",
+        "access_kind": "direct",
+        "receiver_type": null,
+        "member": null,
+        "invocation_kind": "python_call",
+        "lookup_root": null,
+        "resolution_basis": "new_exact",
+        "call_shape": {
+          "positional_count": 4,
+          "keyword_names": [],
+          "dynamic_starargs": false,
+          "dynamic_kwargs": false
+        },
+        "scope": "_ascend_all_gather_hidden_and_residual"
+      }
+    },
+    {
+      "id": "3f47beb7a8748354",
+      "classification": "introduced_break",
+      "relation": "direct_call",
+      "priority": "P1",
+      "action": "modify",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": 557,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "hidden_states",
+                true
+              ],
+              [
+                "residual",
+                true
+              ],
+              [
+                "full_num_tokens",
+                true
+              ],
+              [
+                "hidden_size",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "609f6ad906f07b39d6fd114883938f1f3b6d90d05ac010dfc93b4aff34382108",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "tuple",
+                "arity": 2,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation",
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": null,
+          "signature": null,
+          "descriptor": null,
+          "symbol_kind": "missing",
+          "signature_status": null,
+          "analysis_fingerprint": null,
+          "return_contract": null
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+        "owner": null,
+        "name": "_all_gather_hidden_and_residual",
+        "line": 203,
+        "signature": null,
+        "descriptor": null,
+        "symbol_kind": "callsite",
+        "signature_status": null,
+        "analysis_fingerprint": null,
+        "return_contract": null
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "call arguments bind to the callable contract"
+        },
+        "new": {
+          "exists": false,
+          "compatible": false,
+          "reason": "upstream call target does not exist"
+        }
+      },
+      "change": "upstream symbol was removed",
+      "evidence": [
+        {
+          "target": "vllm.model_executor.models.qwen3_next._all_gather_hidden_and_residual",
+          "access_kind": "direct",
+          "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+          "line": 203,
+          "column": 38,
+          "owner": null,
+          "scope": "qwen3_5_mtp_forward",
+          "callee": "_all_gather_hidden_and_residual",
+          "call_shape": {
+            "positional_count": 4,
+            "keyword_names": [],
+            "dynamic_starargs": false,
+            "dynamic_kwargs": false
+          },
+          "return_use": {
+            "kind": "unpack",
+            "awaited": false,
+            "arity": 2,
+            "minimum_arity": null,
+            "key": null,
+            "index": null,
+            "attribute": null,
+            "status": "exact"
+          },
+          "receiver_type": null,
+          "member": null,
+          "invocation_kind": "python_call",
+          "lookup_root": null,
+          "resolution_basis": "new_exact"
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "同步下游调用参数或返回值消费方式，并为该调用点补充接口级回归测试。",
+      "source": "direct_call_detector",
+      "contract_kind": "call_target_presence",
+      "direction": "downstream_call_to_upstream",
+      "details": {
+        "target": "vllm.model_executor.models.qwen3_next._all_gather_hidden_and_residual",
+        "access_kind": "direct",
+        "receiver_type": null,
+        "member": null,
+        "invocation_kind": "python_call",
+        "lookup_root": null,
+        "resolution_basis": "new_exact",
+        "call_shape": {
+          "positional_count": 4,
+          "keyword_names": [],
+          "dynamic_starargs": false,
+          "dynamic_kwargs": false
+        },
+        "scope": "qwen3_5_mtp_forward"
+      }
+    },
+    {
+      "id": "2c932e80e63ca77e",
+      "classification": "introduced_break",
+      "relation": "direct_import",
+      "priority": "P1",
+      "action": "modify",
+      "confidence": "high",
+      "upstream": {
+        "old": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": 557,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "hidden_states",
+                true
+              ],
+              [
+                "residual",
+                true
+              ],
+              [
+                "full_num_tokens",
+                true
+              ],
+              [
+                "hidden_size",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "609f6ad906f07b39d6fd114883938f1f3b6d90d05ac010dfc93b4aff34382108",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "tuple",
+                "arity": 2,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation",
+              "return_statements"
+            ]
+          }
+        },
+        "new": {
+          "file": null,
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": null,
+          "signature": null,
+          "descriptor": null,
+          "symbol_kind": null,
+          "signature_status": null,
+          "analysis_fingerprint": null,
+          "return_contract": null
+        }
+      },
+      "downstream": {
+        "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+        "owner": null,
+        "name": "_all_gather_hidden_and_residual",
+        "line": 25,
+        "signature": null,
+        "descriptor": null,
+        "symbol_kind": null,
+        "signature_status": null,
+        "analysis_fingerprint": null,
+        "return_contract": null
+      },
+      "compatibility": {
+        "old": {
+          "exists": true,
+          "compatible": true,
+          "reason": "import target exists at old"
+        },
+        "new": {
+          "exists": false,
+          "compatible": false,
+          "reason": "old import path no longer resolves at new"
+        }
+      },
+      "change": "import module or symbol was removed",
+      "evidence": [
+        {
+          "file": "vllm_ascend/patch/worker/patch_qwen3_5.py",
+          "line": 25,
+          "import": "vllm.model_executor.models.qwen3_next",
+          "symbol": "_all_gather_hidden_and_residual"
+        }
+      ],
+      "gates": {
+        "relationship_verified": true,
+        "contract_changed": true,
+        "runtime_reachable": true,
+        "version_lane_matches": true
+      },
+      "suggestion": "更新下游依赖目标；若上游已删除该能力，需要移除 patch/继承并补充替代实现。",
+      "source": "direct_import_detector",
+      "contract_kind": "symbol_presence",
+      "direction": "downstream_import_to_upstream",
+      "details": {
+        "target": "vllm.model_executor.models.qwen3_next._all_gather_hidden_and_residual",
+        "root_upstream": {
+          "file": "vllm/model_executor/models/qwen3_next.py",
+          "owner": null,
+          "name": "_all_gather_hidden_and_residual",
+          "line": 557,
+          "signature": [
+            "sync",
+            [],
+            [
+              [
+                "hidden_states",
+                true
+              ],
+              [
+                "residual",
+                true
+              ],
+              [
+                "full_num_tokens",
+                true
+              ],
+              [
+                "hidden_size",
+                true
+              ]
+            ],
+            null,
+            [],
+            null
+          ],
+          "descriptor": "ordinary",
+          "symbol_kind": "callable",
+          "signature_status": "exact",
+          "analysis_fingerprint": "609f6ad906f07b39d6fd114883938f1f3b6d90d05ac010dfc93b4aff34382108",
+          "return_contract": {
+            "protocol": "value",
+            "variants": [
+              {
+                "kind": "tuple",
+                "arity": 2,
+                "keys": [],
+                "type_ref": null
+              }
+            ],
+            "status": "exact",
+            "provenance": [
+              "return_annotation",
+              "return_statements"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "review_findings": []
+}
